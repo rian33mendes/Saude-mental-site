@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Saúde Mental para Todos — Protótipo</title>
+  <meta name="description" content="Protótipo de site sobre saúde mental com questionário não-diagnóstico, histórico e recursos." />
+  <style>
+    :root{--bg:#f6f7fb;--card:#ffffff;--accent:#0b74ff;--muted:#666;--success:#1b9a59;--danger:#e23b3b}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;line-height:1.45;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(180deg, #0b74ff22, transparent);padding:28px 18px 38px}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:700;color:var(--accent)}
+    nav a{margin-left:12px;color:var(--accent);text-decoration:none;font-weight:600}
+    .hero{display:flex;gap:24px;align-items:center;justify-content:space-between}
+    .hero-left{max-width:640px}
+    h1{font-size:1.9rem;margin:0 0 10px}
+    p.lead{margin:0 0 18px;color:var(--muted)}
+    .cta{display:flex;gap:10px}
+    button.cta{padding:12px 18px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    button.primary{background:var(--accent);color:white}
+    button.ghost{background:transparent;border:1px solid rgba(11,116,255,0.14)}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.06)}
+    section{padding:26px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .col-7{grid-column:span 7}
+    .col-5{grid-column:span 5}
+    .col-12{grid-column:span 12}
+    .muted{color:var(--muted)}
+    .q-list{display:flex;flex-direction:column;gap:12px}
+    .q-item{background:#fbfdff;padding:12px;border-radius:10px;border:1px solid #eef3ff}
+    .radios{display:flex;gap:8px;margin-top:8px}
+    label.choice{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #e6eefc;cursor:pointer}
+    input[type=radio]{accent-color:var(--accent)}
+    #thankyou{display:none}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    button.secondary{background:white;border:1px solid #e6e9ef}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(3,7,18,0.45);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal{background:white;padding:18px;border-radius:12px;max-width:520px;width:100%}
+    .danger{color:var(--danger);font-weight:700}
+    footer{padding:18px 0;text-align:center;color:var(--muted);font-size:.95rem}
+    @media(max-width:900px){.hero{flex-direction:column;align-items:flex-start}.col-7,.col-5{grid-column:span 12}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Saúde Mental — Protótipo</div>
+      <nav aria-label="menu">
+        <a href="#home">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#questionario">Questionário</a>
+        <a href="#recursos">Recursos</a>
+      </nav>
+    </div>
+    <div class="container hero" id="home">
+      <div class="hero-left">
+        <h1>Saúde Mental para Todos</h1>
+        <p class="lead">Informação prática, acolhimento e caminhos para quem precisa. Um espaço criado para escolas, jovens e comunidades.</p>
+        <div class="cta">
+          <button class="cta primary" onclick="scrollToId('questionario')">Preciso de ajuda agora</button>
+          <button class="cta ghost" onclick="scrollToId('sobre')">Saiba mais</button>
+        </div>
+      </div>
+      <div class="col-5">
+        <div class="card" style="max-width:380px">
+          <h3 style="margin-top:0">Ajuda imediata</h3>
+          <p class="muted" style="margin:0 0 12px">Se há risco de vida, ligue para o serviço de emergência local.</p>
+          <p style="margin:0 0 12px"><strong>Brasil — Emergência:</strong> 190 / 192</p>
+          <a href="#questionario" onclick="scrollToId('questionario')">Fazer a autoavaliação (não-diagnóstica)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section id="sobre">
+      <div class="grid">
+        <div class="col-7">
+          <h2>Um pouco da história e importância</h2>
+          <p class="muted">A saúde mental passou a ser reconhecida como componente essencial da saúde pública ao longo do século XX. Movimentos sociais, estudos científicos e políticas públicas ajudaram a dar visibilidade a transtornos mentais e a importância do cuidado coletivo. Hoje, promover saúde mental é também proteger direitos humanos — dignidade, acesso a serviços e inclusão.</p>
+          <h3>Por que isso importa?</h3>
+          <ul>
+            <li>Reduz o estigma e facilita busca por ajuda;</li>
+            <li>Previne crises e melhora qualidade de vida;</li>
+            <li>Fortalece redes de apoio em escolas e comunidades.</li>
+          </ul>
+        </div>
+        <div class="col-5">
+          <div class="card">
+            <h4>Missão</h4>
+            <p class="muted">Oferecer informação acessível, recursos práticos e caminhos seguros para quem busca apoio em saúde mental.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="questionario">
+      <div class="card">
+        <h2>Questionário rápido (não-diagnóstico)</h2>
+        <p class="muted">Este questionário é opcional. Não substitui avaliação profissional. Suas respostas não serão salvas sem consentimento.</p>
+        <form id="quiz" onsubmit="handleSubmit(event)">
+          <div class="q-list" id="questions"></div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center;">
+            <label style="display:flex;gap:8px;align-items:center;"><input type="checkbox" id="consentSave"> <span style="font-size:.95rem">Quero que este resultado seja enviado para meu e-mail (opcional)</span></label>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            <button type="submit" class="primary cta">Enviar</button>
+            <button type="button" class="secondary cta" onclick="resetForm()">Limpar</button>
+          </div>
+        </form>
+        <div id="thankyou" role="status" aria-live="polite" style="margin-top:18px;display:none;">
+          <h2>Obrigado por responder.</h2>
+          <p><strong>Sua presença fez diferença — você não está sozinho(a).</strong></p>
+          <p style="margin:8px 0"><strong>Privacidade:</strong> suas respostas não serão salvas sem seu consentimento. Se desejar, você pode solicitar que enviemos este resultado por e-mail.</p>
+          <div class="actions">
+            <button class="primary" onclick="openEmergency()">Preciso de ajuda agora</button>
+            <button class="secondary" onclick="scrollToId('recursos')">Ver dicas práticas</button>
+            <button class="secondary" onclick="downloadGuide()">Baixar guia para família</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="recursos">
+      <h2>Recursos e materiais</h2>
+      <div class="grid">
+        <div class="col-7">
+          <p class="muted">Materiais práticos para professores, famílias e jovens — incluindo exercícios de respiração, planos de segurança e PDFs resumidos.</p>
+          <h3>Kit de autocuidado</h3>
+          <ol>
+            <li>Respiração 4-4-4 (3 minutos): inspirar 4s, segurar 4s, expirar 4s.</li>
+            <li>Lista de 5 coisas que você pode ver, tocar ou ouvir agora (grounding).</li>
+            <li>Plano de segurança: passos para reduzir risco e buscar ajuda.</li>
+          </ol>
+        </div>
+        <div class="col-5">
+          <div class="card">
+            <h4>Guias prontos</h4>
+            <p class="muted">(Arquivos-de-exemplo) Guia para professores — <a href="#" onclick="downloadGuide()">Baixar</a></p>
+            <p class="muted">Checklist de sinais — disponível para impressão.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 class="danger">Atenção — sinal de risco detectado</h3>
+      <p>Identificamos respostas que indicam necessidade de atenção imediata. Se você corre risco de vida agora, ligue para o serviço de emergência local.</p
